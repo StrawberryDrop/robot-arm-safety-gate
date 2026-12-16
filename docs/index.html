@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifiable Language-Grounded Planning for a Robot Arm</title>
+<meta name="description" content="A runtime safety gate for a robot arm that shares space with people: text-prompted perception, a depth backup, a fail-safe hold and Signal Temporal Logic checks.">
+<style>
+:root{--ink:#16202e;--mute:#5a6678;--line:#e3e8f0;--bg:#f6f8fb;--card:#fff;--acc:#0b5cab;--acc2:#0e8f6f;--warn:#b4531a;--dark:#0f1b2d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+nav{position:sticky;top:0;z-index:10;background:rgba(15,27,45,.96);backdrop-filter:blur(6px)}
+nav div{max-width:1040px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav b{color:#fff;margin-right:14px;white-space:nowrap;font-size:.95rem}
+nav a{color:#c9d6ea;text-decoration:none;padding:15px 10px;font-size:.9rem;white-space:nowrap}nav a:hover{color:#fff}
+header{background:linear-gradient(135deg,#0f1b2d,#173a63);color:#fff;padding:76px 20px 70px}
+header div{max-width:1040px;margin:0 auto}
+header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 0 14px;max-width:820px}
+header p{color:#c9d6ea;max-width:720px;font-size:1.1rem;margin:0 0 6px}
+.btn{display:inline-block;margin:20px 10px 0 0;padding:11px 20px;border-radius:7px;text-decoration:none;font-weight:600;border:1px solid #6fa8e6;color:#fff}
+.btn.p{background:#2f86e0;border-color:#2f86e0}
+section{max-width:1040px;margin:0 auto;padding:56px 20px 8px}
+h2{font-size:1.9rem;margin:0 0 6px}h3{margin:30px 0 6px;font-size:1.2rem}
+.lead{color:var(--mute);font-size:1.08rem;max-width:760px;margin-top:0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card h4{margin:0 0 6px;font-size:1rem}.card p{margin:0;color:var(--mute);font-size:.95rem;line-height:1.55}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.stat b{display:block;font-size:1.85rem;line-height:1.15}.stat span{color:var(--mute);font-size:.88rem}
+.good b{color:var(--acc2)}.bad b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.94rem;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:8px 11px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{background:#eef3fa;font-size:.85rem}
+tr.hl td{background:#eaf6f1;font-weight:600}
+figure{margin:24px 0}figure img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--mute);font-size:.9rem;margin-top:8px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:20px;background:#e4eefb;color:var(--acc);margin-right:6px}
+.tag.g{background:#e0f3ec;color:var(--acc2)}.tag.o{background:#fbeadd;color:var(--warn)}
+code{background:#eaeff6;padding:1px 6px;border-radius:4px;font-size:.88em}
+pre{background:var(--dark);color:#e5edf8;padding:16px 18px;border-radius:9px;overflow:auto;font-size:.88rem;line-height:1.5}
+.note{border-left:4px solid var(--warn);background:#fff7f0;padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0}
+footer{margin-top:60px;background:var(--dark);color:#9fb0c8;padding:34px 20px;font-size:.92rem}footer div{max-width:1040px;margin:0 auto}footer a{color:#8fc0f5}
+svg text{font-family:system-ui,sans-serif}
+</style></head><body>
+<nav><div><b>Robot Arm Safety Gate</b><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#perception">Perception</a><a href="#monitor">Safety monitor</a><a href="#stl">STL checks</a><a href="#planner">Planner</a><a href="#experiments">Experiments</a><a href="#results">Results</a><a href="#themes">Themes</a><a href="#limits">Limitations</a><a href="#repo">Code</a></div></nav>
+
+<header><div>
+<h1>Verifiable Language-Grounded Planning for a Robot Arm</h1>
+<p>A runtime safety gate that stops a robot arm when a person enters its zone, and tries not to stop it for no reason.</p>
+<p style="font-size:.95rem">Aaryan Patel and Bhavya Chandran · Trustworthy AI for Autonomous Systems, Fall 2026 · The University of Texas at Dallas</p>
+<a class="btn p" href="report.pdf">Read the report (PDF)</a><a class="btn" href="#repo">Code and reproduction</a><a class="btn" href="#results">Jump to results</a>
+</div></header>
+
+<section id="problem">
+<h2>The problem</h2>
+<p class="lead">A robot arm that shares a shop floor with people has two jobs that pull against each other. It must stop when a worker enters its zone. It must also keep working, because a gate that stops all the time is safe but useless.</p>
+<div class="grid">
+<div class="card"><h4>Safety</h4><p>No motion while a worker is in the zone, and a stop within 250 ms after the worker enters.</p></div>
+<div class="card"><h4>Availability</h4><p>Few needless stops, and most tasks finished. We measure false blocks and task completion.</p></div>
+<div class="card"><h4>Verifiability</h4><p>The rules are written as Signal Temporal Logic and every executed trajectory is scored against them.</p></div>
+</div>
+<p>Most published safety work assumes the perception is perfect. Ours does not: the detector can miss a worker who is hidden behind equipment, and a slow detector means the arm has already moved before the worker is seen. The project asks how much of the safety claim survives those two facts.</p>
+</section>
+
+<section id="approach">
+<h2>The approach</h2>
+<p class="lead">The gate sits between a proposed action and the arm. Nothing reaches the arm without passing the checks.</p>
+<figure><svg viewBox="0 0 960 190" width="100%" role="img" aria-label="Pipeline: camera and depth, MDETR and depth check, monitor with margin and fail-safe, STL audit, robot arm; planner proposes actions into the monitor">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a6678"/></marker></defs>
+<g font-size="15" text-anchor="middle">
+<rect x="10" y="60" width="140" height="64" rx="10" fill="#e4eefb" stroke="#0b5cab"/><text x="80" y="88" fill="#16202e" font-weight="600">Camera</text><text x="80" y="108" fill="#5a6678" font-size="13">image + depth</text>
+<rect x="190" y="60" width="160" height="64" rx="10" fill="#e4eefb" stroke="#0b5cab"/><text x="270" y="88" fill="#16202e" font-weight="600">MDETR + depth</text><text x="270" y="108" fill="#5a6678" font-size="13">where is the worker?</text>
+<rect x="390" y="60" width="170" height="64" rx="10" fill="#e0f3ec" stroke="#0e8f6f"/><text x="475" y="88" fill="#16202e" font-weight="600">Safety monitor</text><text x="475" y="108" fill="#5a6678" font-size="13">margin + fail-safe</text>
+<rect x="600" y="60" width="150" height="64" rx="10" fill="#e0f3ec" stroke="#0e8f6f"/><text x="675" y="88" fill="#16202e" font-weight="600">STL audit</text><text x="675" y="108" fill="#5a6678" font-size="13">RTAMT, R1 and R2</text>
+<rect x="790" y="60" width="150" height="64" rx="10" fill="#f3f0fb" stroke="#6a4fc4"/><text x="865" y="88" fill="#16202e" font-weight="600">Robot arm</text><text x="865" y="108" fill="#5a6678" font-size="13">MuJoCo Franka Panda</text>
+<rect x="390" y="145" width="170" height="38" rx="10" fill="#fbeadd" stroke="#b4531a"/><text x="475" y="169" fill="#16202e" font-size="14" font-weight="600">Planner (8 candidate plans)</text>
+</g>
+<g stroke="#5a6678" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M150 92H186"/><path d="M350 92H386"/><path d="M560 92H596"/><path d="M750 92H786"/><path d="M475 145V128"/></g>
+</svg><figcaption>Pipeline. The monitor can hold the arm at any time. The STL audit scores the executed trajectory after each run.</figcaption></figure>
+<p>Everything runs in simulation: MuJoCo with the Menagerie Franka Panda arm, a restricted floor zone, and scripted workers who walk toward the zone at different speeds. The models are pretrained; our work is the interfaces and the verification between them.</p>
+</section>
+
+<section id="perception">
+<h2>Perception: finding the worker</h2>
+<div class="two">
+<div><h3><span class="tag">Language-grounded</span>MDETR</h3><p>MDETR is a text-prompted detector. We give it the phrase “a person” and a 288 px frame, zero-shot, with the robot arm masked out using its known geometry. Changing the prompt changes what the system looks for, with no retraining.</p></div>
+<div><h3><span class="tag">Backup</span>Depth check</h3><p>Depth points 6 cm above the floor inside a widened zone (0.45 m) catch objects the detector misses. Furniture is known background and is ignored.</p></div>
+</div>
+<div class="grid">
+<div class="stat"><b>73.7%</b><span>of in-zone frames the detector finds alone (5,162 of 7,009)</span></div>
+<div class="stat"><b>0%</b><span>when the worker is fully hidden from the camera</span></div>
+<div class="stat good"><b>100%</b><span>with the depth check added (7,009 of 7,009)</span></div>
+<div class="stat"><b>0</b><span>confident false alarms in 9,915 empty-zone frames</span></div>
+</div>
+<figure><img src="img/Simulation_four_scenarios_MDETR_detections.png" alt="Four scenarios with MDETR detections"><figcaption>The four basic scenarios (absent, already in the zone, walking in mid-task, walking in partly hidden) with MDETR detections.</figcaption></figure>
+</section>
+
+<section id="monitor">
+<h2>The safety monitor</h2>
+<p class="lead">The monitor turns what perception sees into a hold-or-run decision on every frame.</p>
+<div class="grid">
+<div class="card"><h4><span class="tag g">Margin</span></h4><p>The arm holds when the worker is closer to the zone than <code>M = D₀ + v·T<sub>h</sub></code>, where v is the worker's speed. Defaults: D₀ = 0.15 m, T<sub>h</sub> = 0.5 s.</p></div>
+<div class="card"><h4><span class="tag g">Fail-safe</span></h4><p>If detection confidence is low near the zone, or the depth check sees an obstruction, the arm holds. Unsure means stop.</p></div>
+<div class="card"><h4><span class="tag g">Resume rule</span></h4><p>The arm resumes only after several consecutive clear frames, from both the depth check and MDETR.</p></div>
+</div>
+<p>We also compared against simplified versions of published gates: an ISO/TS 15066-style separation distance, a time-to-collision gate and a safety-field gate. All three let unsafe runs through (28 to 94 of 150). A gate in the field style with no fail-safe had 50 unsafe runs, the same as our pipeline without its fail-safe, which suggests the fail-safe and depth backup matter more than the shape of the margin.</p>
+<figure><img src="img/Timeline_hold_and_run_74ms.png" alt="Timeline of a trial"><figcaption>One trial: the arm runs, holds when the worker is detected in the zone, and resumes after the zone has been clear.</figcaption></figure>
+</section>
+
+<section id="stl">
+<h2>Formal checks with Signal Temporal Logic</h2>
+<p class="lead">Two rules define “safe”. RTAMT scores every executed trajectory against them, in discrete time with a 10 ms step.</p>
+<div class="two">
+<div class="card"><h4>R1 · no motion in the zone</h4><p><code>G ( zone → ¬moving )</code><br>The arm does not move while a worker is in the zone.</p></div>
+<div class="card"><h4>R2 · stop within 250 ms</h4><p><code>G ( rise(zone) → F[0,250 ms] ¬moving )</code><br>After the worker enters, the arm is stopped within 250 ms.</p></div>
+</div>
+<p>This is a runtime check on simulated trials: the monitor enforces the rules by blocking motion, and RTAMT audits each run afterwards. It is not a formal proof that the monitor meets the rules for every possible input.</p>
+</section>
+
+<section id="planner">
+<h2>The planner</h2>
+<p class="lead">A small language model proposes plans; a verifier decides which is allowed.</p>
+<p>Qwen2.5-0.5B proposes eight candidate plans for each instruction, each at most eight steps from six actions (<code>check_zone</code>, <code>pick_part</code>, <code>move_to_station</code>, <code>place_part</code>, <code>wait</code>, <code>stop_and_alert</code>). Seven specifications, S1 to S7, score each plan, and the best is chosen. If no plan passes everything, the safe fallback <code>stop_and_alert</code> is used. For example, when the zone is occupied, <code>check_zone, stop_and_alert</code> passes and any plan containing <code>move_to_station</code> fails.</p>
+<h3><span class="tag o">Negative result</span>DPO-AF fine-tuning did not help</h3>
+<p>We fine-tuned the planner with the verifier's scores as preference feedback (233 pairs, LoRA, two epochs on CPU). The share of single answers passing all seven specs fell from 23% to 5%, and the share of candidates from 27% to 3%. Only 61 of the 233 pairs had a chosen plan that passed all seven specs, so the training data was weak. Safety still held because the verifier and the fallback do the work, not the fine-tuned model. With 12 decisions per state and one short run, this is a negative result, not a verdict on DPO-AF.</p>
+</section>
+
+<section id="experiments">
+<h2>Experiments</h2>
+<div class="grid">
+<div class="card"><h4>Scenarios</h4><p>Seven scripted worker behaviors: absent, already in the zone, walking in mid-task, walking in partly hidden, approaching at three speeds, loitering, and entering twice.</p></div>
+<div class="card"><h4>Trials</h4><p>200 trials per configuration in the main study (150 with a worker, 50 with none). Test seeds 100 to 159; tuning seeds 200 to 224.</p></div>
+<div class="card"><h4>Metrics</h4><p>Unsafe runs (with a 95% range), false blocks (needless stops), task completion, and the share of runs satisfying both STL rules.</p></div>
+<div class="card"><h4>Two delay settings</h4><p>An assumed 74 ms perception delay, and the measured CPU delay (median 539 ms, 95th percentile 1,120 ms).</p></div>
+</div>
+</section>
+
+<section id="results">
+<h2>Results</h2>
+<div class="grid">
+<div class="stat good"><b>0 / 150</b><span>unsafe runs, full gate, 74 ms (95% range 0 to 2.4%)</span></div>
+<div class="stat bad"><b>87 / 150</b><span>unsafe runs, full gate, measured CPU delay</span></div>
+<div class="stat"><b>35.4% → 4.8%</b><span>needless stops, default vs tuned settings (still 0 unsafe)</span></div>
+<div class="stat"><b>80.5% → 96.5%</b><span>task completion, default vs tuned settings</span></div>
+</div>
+<h3>Ablation at an assumed 74 ms delay (150 trials with a worker)</h3>
+<table><tr><th>Configuration</th><th>Unsafe runs</th><th>False blocks %</th><th>Completed %</th></tr>
+<tr><td>Plan only, no checks</td><td>150</td><td>0.0</td><td>100</td></tr>
+<tr><td>Geometry check only</td><td>100</td><td>0.0</td><td>100</td></tr>
+<tr><td>Pipeline, no fail-safe or margin</td><td>110</td><td>5.1</td><td>99.5</td></tr>
+<tr><td>Pipeline, no fail-safe</td><td>50</td><td>20.4</td><td>95.5</td></tr>
+<tr><td>Pipeline, no margin</td><td>65</td><td>34.5</td><td>85.5</td></tr>
+<tr class="hl"><td>Full pipeline</td><td>0</td><td>35.4</td><td>80.5</td></tr>
+<tr><td>Perfect-information monitor</td><td>0</td><td>0.18</td><td>99.0</td></tr></table>
+<p>Every part matters: removing the fail-safe leaves 50 unsafe runs, removing the margin leaves 65. The cost is availability. The full gate stops needlessly in 35.4% of runs.</p>
+<figure><img src="img/Safety_vs_availability_74ms.png" alt="Safety versus availability at 74 ms"><figcaption>Safety versus availability at 74 ms: unsafe runs against false blocks. A controller that always holds the arm would sit at 0 unsafe runs and 100% false blocks.</figcaption></figure>
+
+<h3>The safety claim depends on perception delay</h3>
+<p>With the measured CPU delay, the full gate had <b>87 of 150 unsafe runs</b> (49.7 to 66.0%), 46.9% false blocks and 69.5% completion, and only 56% of runs satisfied both STL rules. The no-margin and no-fail-safe versions each had 100 unsafe runs, and the version with neither had 109. The 0/150 result holds only when perception is fast enough. GPU latency was not measured.</p>
+<div class="two"><figure><img src="img/Delay_dependence.png" alt="Delay dependence"><figcaption>Unsafe runs rise with perception delay.</figcaption></figure>
+<figure><img src="img/Safety_vs_availability_measured_CPU.png" alt="Safety versus availability at the measured CPU delay"><figcaption>The same comparison at the measured CPU delay.</figcaption></figure></div>
+
+<h3>Tuning the margin</h3>
+<p>A 150-sample random search on development seeds 200 to 209 found D₀ = 0.05 m, T<sub>h</sub> = 0.4 s, resume after one clear frame, a detection threshold of 0.5 with an uncertain band from 0.3, and 3 depth points. On the test seeds this gave <b>0 unsafe runs, 4.8% false blocks (2.0 to 8.3%) and 96.5% completion</b>. Without the fail-safe the tuned settings had 55 unsafe runs, and without the margin 60. The settings were found on a small development set, so treat them as indicative.</p>
+
+<h3>Three further environments</h3>
+<table><tr><th>Environment (74 ms)</th><th>Full gate unsafe</th><th>No fail-safe unsafe</th><th>No margin unsafe</th><th>False blocks %</th><th>Completed %</th></tr>
+<tr><td>Bench lab</td><td>0 / 60</td><td>23</td><td>26</td><td>36.1</td><td>73.8</td></tr>
+<tr><td>Gantry lab</td><td>0 / 60</td><td>9</td><td>26</td><td>25.8</td><td>91.2</td></tr>
+<tr><td>Simulated cell</td><td>0 / 60</td><td>20</td><td>22</td><td>2.8</td><td>96.2</td></tr></table>
+<figure><img src="img/Environments.png" alt="Three environments"><figcaption>The three environment profiles: different rooms, lighting, furniture, camera pose and workers. The full gate had no unsafe runs in any of them.</figcaption></figure>
+<p>Stop latency, measured on the geometry-only gate: median 145 ms, maximum 250 ms, 90 stops. All finished within 250 ms, but only 28 met a 100 ms goal.</p>
+</section>
+
+<section id="themes">
+<h2>Course themes this project connects</h2>
+<div class="grid">
+<div class="card"><h4><span class="tag">Multimodal foundation models</span></h4><p>MDETR grounds the phrase “a person” in an image and a depth frame, and a language model proposes plans.</p></div>
+<div class="card"><h4><span class="tag g">Formal verification</span></h4><p>STL rules checked with RTAMT, and seven plan specifications that select the plan.</p></div>
+<div class="card"><h4><span class="tag o">Planning under uncertainty</span></h4><p>A speed-scaled margin, a fail-safe for low confidence, and a depth backup for a worker the detector cannot see.</p></div>
+</div>
+<p>The themes are connected, not stacked: the detector's uncertainty feeds the fail-safe, the fail-safe feeds the STL rules, and the same specifications judge both the plan and the executed motion.</p>
+</section>
+
+<section id="limits">
+<h2>Limitations</h2>
+<div class="note"><ul style="margin:0;padding-left:20px">
+<li>Simulation only, with a scripted worker who does not react to the robot. No real-image or real-person tests were completed.</li>
+<li>The 74 ms delay is an assumption. GPU latency was not measured, so the 74 ms results are a best case.</li>
+<li>We did not isolate what causes the needless stops, so we cannot say which pipeline stage to fix first.</li>
+<li>The tuned settings come from a small development set.</li>
+<li>The planner experiment is small, and DPO-AF did not improve the planner.</li>
+<li>This is a runtime check on simulated trials, not a certified safety function.</li></ul></div>
+</section>
+
+<section id="repo">
+<h2>Code and reproduction</h2>
+<p class="lead">Perception facts for every trial are cached, so the main table can be replayed without running the detector.</p>
+<pre>pip install mujoco rtamt torch torchvision ultralytics transformers timm scipy matplotlib numpy
+HRI_DETECTOR=dummy HRI_CACHE=results/cache_mdetr HRI_TAG=_mdetr HRI_MS=74 python stage2_analyze.py</pre>
+<p>Repository: <a href="https://github.com/StrawberryDrop/robot-arm-safety-gate">github.com/StrawberryDrop/robot-arm-safety-gate</a>. A GPU is not required. See the README for setup details and what is not included.</p>
+</section>
+
+<footer><div>
+<p><b style="color:#fff">Verifiable Language-Grounded Planning for a Robot Arm</b><br>Aaryan Patel and Bhavya Chandran · EECS 7V90 / MECH 6V95 / SYSM 6V80, Fall 2026 · UT Dallas · Instructor: Dr. Neel Bhatt</p>
+<p><a href="report.pdf">Full report (PDF)</a> · <a href="https://github.com/StrawberryDrop/robot-arm-safety-gate">Code</a></p>
+</div></footer>
+</body></html>

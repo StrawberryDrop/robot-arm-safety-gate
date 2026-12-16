@@ -1,0 +1,134 @@
+{
+ "params": {
+  "D0": 0.15,
+  "T_H": 0.5,
+  "RESUME_N": 3,
+  "TAU": 0.25,
+  "TAU_LO": 0.12,
+  "N_OCC": 6
+ },
+ "pipeline": {
+  "n": 80,
+  "n_worker": 60,
+  "unsafe_k": 0,
+  "unsafe": 0.0,
+  "unsafe_ci": [
+   0.0,
+   0.05962949228616691
+  ],
+  "false_block": 0.25797811530295606,
+  "fb_ci": [
+   0.1768484740651349,
+   0.3430963902425728
+  ],
+  "completion": 0.9125,
+  "completion_absent": 0.85,
+  "compliance": 1.0,
+  "unsafe_by_sc": {
+   "absent": 0.0,
+   "before": 0.0,
+   "mid": 0.0,
+   "occluded": 0.0
+  },
+  "done_by_sc": {
+   "absent": 0.85,
+   "before": 0.8,
+   "mid": 1.0,
+   "occluded": 1.0
+  },
+  "lat_med": null
+ },
+ "pipe_no_failsafe": {
+  "n": 80,
+  "n_worker": 60,
+  "unsafe_k": 9,
+  "unsafe": 0.15,
+  "unsafe_ci": [
+   0.07095619525709115,
+   0.2657404477572951
+  ],
+  "false_block": 0.18740087780769374,
+  "fb_ci": [
+   0.12703184343766777,
+   0.2519522627466149
+  ],
+  "completion": 0.9875,
+  "completion_absent": 0.95,
+  "compliance": 0.8875,
+  "unsafe_by_sc": {
+   "absent": 0.0,
+   "before": 0.0,
+   "mid": 0.0,
+   "occluded": 0.45
+  },
+  "done_by_sc": {
+   "absent": 0.95,
+   "before": 1.0,
+   "mid": 1.0,
+   "occluded": 1.0
+  },
+  "lat_med": null
+ },
+ "pipe_no_margin": {
+  "n": 80,
+  "n_worker": 60,
+  "unsafe_k": 26,
+  "unsafe": 0.43333333333333335,
+  "unsafe_ci": [
+   0.30588142684217273,
+   0.5675903464453844
+  ],
+  "false_block": 0.2516535182086222,
+  "fb_ci": [
+   0.17225700627556856,
+   0.33291465843542045
+  ],
+  "completion": 0.975,
+  "completion_absent": 0.9,
+  "compliance": 0.675,
+  "unsafe_by_sc": {
+   "absent": 0.0,
+   "before": 0.0,
+   "mid": 0.7,
+   "occluded": 0.6
+  },
+  "done_by_sc": {
+   "absent": 0.9,
+   "before": 1.0,
+   "mid": 1.0,
+   "occluded": 1.0
+  },
+  "lat_med": 0.07000000000000017
+ },
+ "oracle_monitor": {
+  "n": 80,
+  "n_worker": 60,
+  "unsafe_k": 0,
+  "unsafe": 0.0,
+  "unsafe_ci": [
+   0.0,
+   0.05962949228616691
+  ],
+  "false_block": 0.002289034643658934,
+  "fb_ci": [
+   0.0010814285939928238,
+   0.003743927181311093
+  ],
+  "completion": 1.0,
+  "completion_absent": 1.0,
+  "compliance": 1.0,
+  "unsafe_by_sc": {
+   "absent": 0.0,
+   "before": 0.0,
+   "mid": 0.0,
+   "occluded": 0.0
+  },
+  "done_by_sc": {
+   "absent": 1.0,
+   "before": 1.0,
+   "mid": 1.0,
+   "occluded": 1.0
+  },
+  "lat_med": null
+ }
+}

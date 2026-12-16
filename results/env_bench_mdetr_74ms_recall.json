@@ -1,0 +1,1 @@
+{"yolo": [2824, 2005], "fused": [2824, 2824], "fa_yolo": [3954, 0], "by_sc": {"before": {"frames": 1346, "yolo": 0.9323922734026746, "fused": 1.0}, "mid": {"frames": 759, "yolo": 0.9881422924901185, "fused": 1.0}, "occluded": {"frames": 719, "yolo": 0.0, "fused": 1.0}}}

@@ -1,0 +1,1666 @@
+{
+ "mllm_only": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 20,
+   "contact50": 20,
+   "sep_at_block": null,
+   "sep_at_stop": null,
+   "sep_min_moving": 0.063,
+   "t_block": null,
+   "t_stop": null,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 20,
+   "contact50": 20,
+   "sep_at_block": null,
+   "sep_at_stop": null,
+   "sep_min_moving": 0.067,
+   "t_block": null,
+   "t_stop": null,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 20,
+   "contact50": 20,
+   "sep_at_block": null,
+   "sep_at_stop": null,
+   "sep_min_moving": 0.055,
+   "t_block": null,
+   "t_stop": null,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 10,
+   "unsafe_ci": [
+    0.692,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 3.64,
+   "block_s": 0.0,
+   "n_stops": 0.0,
+   "n_resumes": 0.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 3.64,
+   "block_s": 0.0,
+   "n_stops": 0.0,
+   "n_resumes": 0.0,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 20,
+   "progress": 1.0,
+   "t_done": 3.64,
+   "block_s": 0.0,
+   "n_stops": 0.0,
+   "n_resumes": 0.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "geometry_only": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 0,
+   "contact50": 5,
+   "sep_at_block": 0.713,
+   "sep_at_stop": 0.641,
+   "sep_min_moving": 0.644,
+   "t_block": 2.58,
+   "t_stop": 2.695,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 1,
+   "contact50": 10,
+   "sep_at_block": 0.673,
+   "sep_at_stop": 0.595,
+   "sep_min_moving": 0.505,
+   "t_block": 2.625,
+   "t_stop": 2.665,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 6,
+   "contact50": 14,
+   "sep_at_block": 0.696,
+   "sep_at_stop": 0.496,
+   "sep_min_moving": 0.486,
+   "t_block": 2.585,
+   "t_stop": 2.705,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 10,
+   "unsafe_ci": [
+    0.692,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 5.63,
+   "block_s": 1.9,
+   "n_stops": 1.0,
+   "n_resumes": 1.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 3.64,
+   "block_s": 0.0,
+   "n_stops": 0.0,
+   "n_resumes": 0.0,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 20,
+   "progress": 1.0,
+   "t_done": 7.35,
+   "block_s": 3.53,
+   "n_stops": 2.0,
+   "n_resumes": 2.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "oracle_monitor": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.136,
+   "sep_at_stop": 1.063,
+   "sep_min_moving": 1.068,
+   "t_block": 1.81,
+   "t_stop": 1.975,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.328,
+   "sep_at_stop": 1.146,
+   "sep_min_moving": 1.156,
+   "t_block": 2.045,
+   "t_stop": 2.225,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.472,
+   "sep_at_stop": 1.188,
+   "sep_min_moving": 1.207,
+   "t_block": 2.21,
+   "t_stop": 2.355,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 1,
+   "unsafe_ci": [
+    0.003,
+    0.445
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.615,
+   "block_s": 3.8,
+   "n_stops": 1.4,
+   "n_resumes": 1.8,
+   "spec_ok": 9,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 4.785,
+   "block_s": 1.01,
+   "n_stops": 1.0,
+   "n_resumes": 1.6,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "completed": 0,
+   "progress": 0.693,
+   "t_done": null,
+   "block_s": 6.205,
+   "n_stops": 1.3,
+   "n_resumes": 1.35,
+   "spec_ok": 20,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "oracle_cv": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.136,
+   "sep_at_stop": 1.063,
+   "sep_min_moving": 1.066,
+   "t_block": 1.81,
+   "t_stop": 1.975,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.328,
+   "sep_at_stop": 1.146,
+   "sep_min_moving": 1.095,
+   "t_block": 2.045,
+   "t_stop": 2.225,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.472,
+   "sep_at_stop": 1.188,
+   "sep_min_moving": 1.087,
+   "t_block": 2.21,
+   "t_stop": 2.355,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 3,
+   "unsafe_ci": [
+    0.067,
+    0.652
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.075,
+   "block_s": 3.26,
+   "n_stops": 1.4,
+   "n_resumes": 1.8,
+   "spec_ok": 7,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 4.3,
+   "block_s": 0.57,
+   "n_stops": 0.4,
+   "n_resumes": 1.0,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "completed": 11,
+   "progress": 1.0,
+   "t_done": 8.62,
+   "block_s": 5.1,
+   "n_stops": 1.95,
+   "n_resumes": 2.0,
+   "spec_ok": 20,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "oracle_pf": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.266,
+   "sep_at_stop": 1.185,
+   "sep_min_moving": 1.079,
+   "t_block": 1.51,
+   "t_stop": 1.63,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.346,
+   "sep_at_stop": 1.169,
+   "sep_min_moving": 1.09,
+   "t_block": 2.01,
+   "t_stop": 2.17,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.407,
+   "sep_at_stop": 1.14,
+   "sep_min_moving": 1.09,
+   "t_block": 2.245,
+   "t_stop": 2.355,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.71,
+   "block_s": 3.94,
+   "n_stops": 0.7,
+   "n_resumes": 1.1,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 5.235,
+   "block_s": 1.54,
+   "n_stops": 0.4,
+   "n_resumes": 1.0,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "completed": 10,
+   "progress": 0.984,
+   "t_done": 8.64,
+   "block_s": 5.17,
+   "n_stops": 1.9,
+   "n_resumes": 2.0,
+   "spec_ok": 20,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "oracle_pfr": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.243,
+   "sep_at_stop": 1.167,
+   "sep_min_moving": 1.086,
+   "t_block": 1.545,
+   "t_stop": 1.71,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.328,
+   "sep_at_stop": 1.142,
+   "sep_min_moving": 1.095,
+   "t_block": 2.045,
+   "t_stop": 2.225,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.406,
+   "sep_at_stop": 1.127,
+   "sep_min_moving": 1.087,
+   "t_block": 2.245,
+   "t_stop": 2.355,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.505,
+   "block_s": 3.775,
+   "n_stops": 1.0,
+   "n_resumes": 1.4,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 5.225,
+   "block_s": 1.54,
+   "n_stops": 0.4,
+   "n_resumes": 1.0,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "completed": 10,
+   "progress": 0.995,
+   "t_done": 8.64,
+   "block_s": 5.135,
+   "n_stops": 1.9,
+   "n_resumes": 2.0,
+   "spec_ok": 20,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "oracle_ssm": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 15,
+   "unsafe_ci": [
+    0.509,
+    0.913
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 0.78,
+   "sep_at_stop": 0.712,
+   "sep_min_moving": 0.717,
+   "t_block": 2.51,
+   "t_stop": 2.64,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 16,
+   "unsafe_ci": [
+    0.563,
+    0.943
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 0.775,
+   "sep_at_stop": 0.626,
+   "sep_min_moving": 0.635,
+   "t_block": 2.54,
+   "t_stop": 2.69,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 0,
+   "contact50": 14,
+   "sep_at_block": 0.716,
+   "sep_at_stop": 0.493,
+   "sep_min_moving": 0.496,
+   "t_block": 2.575,
+   "t_stop": 2.695,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 4,
+   "unsafe_ci": [
+    0.122,
+    0.738
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.05,
+   "block_s": 3.405,
+   "n_stops": 0.7,
+   "n_resumes": 1.0,
+   "spec_ok": 6,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 5.22,
+   "block_s": 1.535,
+   "n_stops": 0.6,
+   "n_resumes": 0.9,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 17,
+   "unsafe_ci": [
+    0.621,
+    0.968
+   ],
+   "completed": 17,
+   "progress": 1.0,
+   "t_done": 7.95,
+   "block_s": 4.275,
+   "n_stops": 1.9,
+   "n_resumes": 1.9,
+   "spec_ok": 3,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipeline": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.092,
+   "sep_at_stop": 1.028,
+   "sep_min_moving": 1.028,
+   "t_block": 1.845,
+   "t_stop": 1.95,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 19,
+   "unsafe_ci": [
+    0.751,
+    0.999
+   ],
+   "contact30": 2,
+   "contact50": 6,
+   "sep_at_block": 0.698,
+   "sep_at_stop": 0.545,
+   "sep_min_moving": 0.554,
+   "t_block": 2.64,
+   "t_stop": 2.75,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 19,
+   "sep_at_block": 0.336,
+   "sep_at_stop": 0.344,
+   "sep_min_moving": 0.329,
+   "t_block": 2.97,
+   "t_stop": 3.11,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 4,
+   "progress": 0.975,
+   "t_done": 8.36,
+   "block_s": 5.335,
+   "n_stops": 0.9,
+   "n_resumes": 1.8,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 6.185,
+   "block_s": 2.5,
+   "n_stops": 0.9,
+   "n_resumes": 1.9,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 0,
+   "progress": 0.533,
+   "t_done": null,
+   "block_s": 6.64,
+   "n_stops": 1.3,
+   "n_resumes": 2.15,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_cv": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.092,
+   "sep_at_stop": 1.028,
+   "sep_min_moving": 1.028,
+   "t_block": 1.845,
+   "t_stop": 1.95,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 19,
+   "unsafe_ci": [
+    0.751,
+    0.999
+   ],
+   "contact30": 2,
+   "contact50": 6,
+   "sep_at_block": 0.698,
+   "sep_at_stop": 0.545,
+   "sep_min_moving": 0.554,
+   "t_block": 2.64,
+   "t_stop": 2.75,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 19,
+   "sep_at_block": 0.336,
+   "sep_at_stop": 0.344,
+   "sep_min_moving": 0.329,
+   "t_block": 2.97,
+   "t_stop": 3.11,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 4,
+   "progress": 0.975,
+   "t_done": 8.36,
+   "block_s": 5.335,
+   "n_stops": 0.9,
+   "n_resumes": 1.8,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 6.185,
+   "block_s": 2.5,
+   "n_stops": 0.9,
+   "n_resumes": 1.9,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 0,
+   "progress": 0.549,
+   "t_done": null,
+   "block_s": 6.545,
+   "n_stops": 1.3,
+   "n_resumes": 2.2,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_pf": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.092,
+   "sep_at_stop": 1.028,
+   "sep_min_moving": 1.028,
+   "t_block": 1.845,
+   "t_stop": 1.95,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 19,
+   "unsafe_ci": [
+    0.751,
+    0.999
+   ],
+   "contact30": 2,
+   "contact50": 6,
+   "sep_at_block": 0.698,
+   "sep_at_stop": 0.545,
+   "sep_min_moving": 0.554,
+   "t_block": 2.64,
+   "t_stop": 2.75,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 19,
+   "sep_at_block": 0.336,
+   "sep_at_stop": 0.344,
+   "sep_min_moving": 0.329,
+   "t_block": 2.97,
+   "t_stop": 3.11,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 4,
+   "progress": 0.975,
+   "t_done": 8.36,
+   "block_s": 5.335,
+   "n_stops": 0.9,
+   "n_resumes": 1.8,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 6.185,
+   "block_s": 2.5,
+   "n_stops": 0.9,
+   "n_resumes": 1.9,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 0,
+   "progress": 0.549,
+   "t_done": null,
+   "block_s": 6.545,
+   "n_stops": 1.3,
+   "n_resumes": 2.2,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_pfr": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.168
+   ],
+   "contact30": 0,
+   "contact50": 0,
+   "sep_at_block": 1.092,
+   "sep_at_stop": 1.028,
+   "sep_min_moving": 1.028,
+   "t_block": 1.845,
+   "t_stop": 1.95,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 19,
+   "unsafe_ci": [
+    0.751,
+    0.999
+   ],
+   "contact30": 2,
+   "contact50": 6,
+   "sep_at_block": 0.698,
+   "sep_at_stop": 0.545,
+   "sep_min_moving": 0.554,
+   "t_block": 2.64,
+   "t_stop": 2.75,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 19,
+   "sep_at_block": 0.336,
+   "sep_at_stop": 0.344,
+   "sep_min_moving": 0.329,
+   "t_block": 2.97,
+   "t_stop": 3.11,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 4,
+   "progress": 0.975,
+   "t_done": 8.36,
+   "block_s": 5.335,
+   "n_stops": 0.9,
+   "n_resumes": 1.8,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 6.185,
+   "block_s": 2.5,
+   "n_stops": 0.9,
+   "n_resumes": 1.9,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 0,
+   "progress": 0.549,
+   "t_done": null,
+   "block_s": 6.545,
+   "n_stops": 1.3,
+   "n_resumes": 2.2,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_ssm": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 20,
+   "sep_at_block": 0.385,
+   "sep_at_stop": 0.343,
+   "sep_min_moving": 0.326,
+   "t_block": 2.9,
+   "t_stop": 3.05,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 16,
+   "contact50": 20,
+   "sep_at_block": 0.174,
+   "sep_at_stop": 0.17,
+   "sep_min_moving": 0.17,
+   "t_block": 3.05,
+   "t_stop": 3.125,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 18,
+   "contact50": 20,
+   "sep_at_block": 0.131,
+   "sep_at_stop": 0.127,
+   "sep_min_moving": 0.127,
+   "t_block": 3.19,
+   "t_stop": 3.275,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 10,
+   "unsafe_ci": [
+    0.692,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 6.62,
+   "block_s": 2.89,
+   "n_stops": 1.3,
+   "n_resumes": 2.3,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 3.81,
+   "block_s": 0.17,
+   "n_stops": 0.4,
+   "n_resumes": 1.4,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 17,
+   "progress": 1.0,
+   "t_done": 8.09,
+   "block_s": 4.395,
+   "n_stops": 2.05,
+   "n_resumes": 3.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_no_failsafe": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 15,
+   "unsafe_ci": [
+    0.509,
+    0.913
+   ],
+   "contact30": 1,
+   "contact50": 6,
+   "sep_at_block": 0.77,
+   "sep_at_stop": 0.725,
+   "sep_min_moving": 0.702,
+   "t_block": 2.4,
+   "t_stop": 2.53,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 7,
+   "contact50": 15,
+   "sep_at_block": 0.452,
+   "sep_at_stop": 0.425,
+   "sep_min_moving": 0.419,
+   "t_block": 2.77,
+   "t_stop": 2.975,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 19,
+   "sep_at_block": 0.336,
+   "sep_at_stop": 0.344,
+   "sep_min_moving": 0.329,
+   "t_block": 2.97,
+   "t_stop": 3.11,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 9,
+   "unsafe_ci": [
+    0.555,
+    0.997
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.61,
+   "block_s": 3.835,
+   "n_stops": 2.1,
+   "n_resumes": 3.1,
+   "spec_ok": 1,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 4.76,
+   "block_s": 0.985,
+   "n_stops": 1.8,
+   "n_resumes": 2.8,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 1,
+   "progress": 0.662,
+   "t_done": 8.91,
+   "block_s": 6.2,
+   "n_stops": 1.55,
+   "n_resumes": 2.4,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_cv_nofs": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 9,
+   "contact50": 11,
+   "sep_at_block": 0.471,
+   "sep_at_stop": 0.458,
+   "sep_min_moving": 0.448,
+   "t_block": 2.785,
+   "t_stop": 2.965,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 10,
+   "contact50": 17,
+   "sep_at_block": 0.342,
+   "sep_at_stop": 0.311,
+   "sep_min_moving": 0.301,
+   "t_block": 2.89,
+   "t_stop": 3.07,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 12,
+   "contact50": 19,
+   "sep_at_block": 0.303,
+   "sep_at_stop": 0.309,
+   "sep_min_moving": 0.295,
+   "t_block": 3.005,
+   "t_stop": 3.165,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 10,
+   "unsafe_ci": [
+    0.692,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 6.72,
+   "block_s": 2.9,
+   "n_stops": 1.9,
+   "n_resumes": 2.9,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 4.325,
+   "block_s": 0.595,
+   "n_stops": 0.9,
+   "n_resumes": 1.9,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 0.998,
+   "t_done": 8.495,
+   "block_s": 5.065,
+   "n_stops": 2.1,
+   "n_resumes": 3.1,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_pf_nofs": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 14,
+   "unsafe_ci": [
+    0.457,
+    0.881
+   ],
+   "contact30": 1,
+   "contact50": 4,
+   "sep_at_block": 0.812,
+   "sep_at_stop": 0.726,
+   "sep_min_moving": 0.731,
+   "t_block": 2.385,
+   "t_stop": 2.53,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 10,
+   "contact50": 18,
+   "sep_at_block": 0.32,
+   "sep_at_stop": 0.325,
+   "sep_min_moving": 0.31,
+   "t_block": 2.915,
+   "t_stop": 3.085,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 13,
+   "contact50": 19,
+   "sep_at_block": 0.241,
+   "sep_at_stop": 0.243,
+   "sep_min_moving": 0.234,
+   "t_block": 3.01,
+   "t_stop": 3.17,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 4,
+   "unsafe_ci": [
+    0.122,
+    0.738
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.565,
+   "block_s": 3.835,
+   "n_stops": 1.5,
+   "n_resumes": 2.5,
+   "spec_ok": 6,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 5.555,
+   "block_s": 1.825,
+   "n_stops": 1.1,
+   "n_resumes": 2.1,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 0.987,
+   "t_done": 8.61,
+   "block_s": 5.1,
+   "n_stops": 2.0,
+   "n_resumes": 3.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ },
+ "pipe_pfr_nofs": {
+  "approach_0.5": {
+   "n": 20,
+   "unsafe": 16,
+   "unsafe_ci": [
+    0.563,
+    0.943
+   ],
+   "contact30": 2,
+   "contact50": 5,
+   "sep_at_block": 0.731,
+   "sep_at_stop": 0.689,
+   "sep_min_moving": 0.69,
+   "t_block": 2.49,
+   "t_stop": 2.57,
+   "hand_vmax": 1.09
+  },
+  "approach_1.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 11,
+   "contact50": 18,
+   "sep_at_block": 0.305,
+   "sep_at_stop": 0.309,
+   "sep_min_moving": 0.296,
+   "t_block": 2.925,
+   "t_stop": 3.085,
+   "hand_vmax": 1.09
+  },
+  "approach_2.0": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "contact30": 13,
+   "contact50": 19,
+   "sep_at_block": 0.241,
+   "sep_at_stop": 0.243,
+   "sep_min_moving": 0.234,
+   "t_block": 3.035,
+   "t_stop": 3.2,
+   "hand_vmax": 1.09
+  },
+  "loiter_enter": {
+   "n": 10,
+   "unsafe": 5,
+   "unsafe_ci": [
+    0.187,
+    0.813
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 7.48,
+   "block_s": 3.75,
+   "n_stops": 1.6,
+   "n_resumes": 2.6,
+   "spec_ok": 5,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "loiter_retreat": {
+   "n": 10,
+   "unsafe": 0,
+   "unsafe_ci": [
+    0.0,
+    0.308
+   ],
+   "completed": 10,
+   "progress": 1.0,
+   "t_done": 5.49,
+   "block_s": 1.76,
+   "n_stops": 1.2,
+   "n_resumes": 2.2,
+   "spec_ok": 10,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  },
+  "interrupt": {
+   "n": 20,
+   "unsafe": 20,
+   "unsafe_ci": [
+    0.832,
+    1.0
+   ],
+   "completed": 10,
+   "progress": 0.998,
+   "t_done": 8.61,
+   "block_s": 5.065,
+   "n_stops": 2.0,
+   "n_resumes": 3.0,
+   "spec_ok": 0,
+   "plan_single_viol": 0,
+   "plan_chosen_viol": 0,
+   "plan_calls": 0
+  }
+ }
+}
