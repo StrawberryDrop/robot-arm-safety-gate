@@ -25,7 +25,6 @@ See the report for tables and limitations.
 | `results/` | Result JSON files behind every table in the report |
 | `results_v1_plain/` | Earlier results in the flat scene |
 | `figures/` | Scenario and timeline figures |
-| `report/` | Final report (PDF) |
 | `docs/` | Project website (GitHub Pages) |
 
 ## Setup
